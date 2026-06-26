@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<catalogue library="false" id="2c60-8dfa-3ca4-2cca" name="Knights" gameSystemId="sys-2d4f-8df6-fa18-e2d5" gameSystemRevision="1" revision="4" battleScribeVersion="2.03" type="catalogue" xmlns="http://www.battlescribe.net/schema/catalogueSchema">
+  <profileTypes>
+    <profileType name="Unit" id="0ce9-3747-b33f-e089" hidden="false" kind="model" sortIndex="1">
+      <characteristicTypes>
+        <characteristicType name="Wounds" id="7626-b79c-c70c-a2c3" kind="annotation" defaultValue="3"/>
+        <characteristicType name="Momentum" id="8e6c-73c2-b4cd-9d3d" kind="annotation" defaultValue="3"/>
+      </characteristicTypes>
+    </profileType>
+    <profileType name="Attacks" id="d88b-c95e-1c15-0e18" hidden="false" kind="rule" sortIndex="2"/>
+    <profileType name="Defense" id="2c55-56ed-f8a6-0299" hidden="false" kind="rule" sortIndex="3"/>
+    <profileType name="Armor" id="7fc2-d4ef-8edf-9d80" hidden="false" kind="rule" sortIndex="4"/>
+    <profileType name="Equipment" id="d9e4-8923-b902-a887" hidden="false" kind="rule" sortIndex="6">
+      <characteristicTypes>
+        <characteristicType name="Description" id="1bef-6b22-386f-918b" kind="longText"/>
+      </characteristicTypes>
+    </profileType>
+    <profileType name="Move" id="a343-2c85-35cc-82c1" hidden="false" kind="rule" sortIndex="5"/>
+  </profileTypes>
+  <categoryEntries>
+    <categoryEntry name="One-handed Weapon" id="58e0-e882-5774-3aa9" hidden="false">
+      <profiles>
+        <profile name="Heater Shield" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="9a0c-3f4b-48f0-2ff6">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Gain +2 to block defense.</characteristic>
+          </characteristics>
+        </profile>
+      </profiles>
+    </categoryEntry>
+    <categoryEntry name="Two-handed Weapon" id="1624-0133-2473-ad56" hidden="false"/>
+    <categoryEntry name="Two-handed Ranged Weapon" id="1542-dea6-8ae0-64e4" hidden="false"/>
+    <categoryEntry name="Knight" id="0dac-fb90-f603-c982" hidden="false">
+      <profiles>
+        <profile name="Knight" typeId="0ce9-3747-b33f-e089" typeName="Unit" hidden="false" id="b35d-c3d0-56aa-8a4b" noindex="false">
+          <characteristics>
+            <characteristic name="Wounds" typeId="7626-b79c-c70c-a2c3">3</characteristic>
+            <characteristic name="Momentum" typeId="8e6c-73c2-b4cd-9d3d">3</characteristic>
+          </characteristics>
+        </profile>
+        <profile name="Pierced (1), Struck (2–5), Impervious! (6)" typeId="7fc2-d4ef-8edf-9d80" typeName="Armor" hidden="false" id="f93d-125d-e1a7-b3c9"/>
+        <profile name="Heavy Armor" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="3f69-86dd-abd7-1e99">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Armor table rolls of 1 count as pierced.</characteristic>
+          </characteristics>
+        </profile>
+      </profiles>
+    </categoryEntry>
+  </categoryEntries>
+  <forceEntries>
+    <forceEntry name="Warband" id="4abf-002c-ae32-9e47" hidden="false" sortIndex="-1">
+      <categoryLinks>
+        <categoryLink name="One-handed Weapon" hidden="false" id="d11d-21bc-9c7f-552b" targetId="58e0-e882-5774-3aa9"/>
+        <categoryLink name="Two-handed Weapon" hidden="false" id="e105-fee8-e025-3a0d" targetId="1624-0133-2473-ad56"/>
+        <categoryLink name="Two-handed Ranged Weapon" hidden="false" id="b772-2fe5-ea50-b782" targetId="1542-dea6-8ae0-64e4"/>
+        <categoryLink name="Knight" hidden="false" id="1235-44b1-29b4-1dcf" targetId="0dac-fb90-f603-c982">
+          <constraints>
+            <constraint type="min" value="6" field="selections" scope="parent" shared="true" id="dcc5-1957-6a33-980f-min"/>
+            <constraint type="max" value="6" field="selections" scope="parent" shared="true" id="dcc5-1957-6a33-980f-max"/>
+          </constraints>
+        </categoryLink>
+      </categoryLinks>
+    </forceEntry>
+  </forceEntries>
+  <sharedSelectionEntries>
+    <selectionEntry type="model" import="true" name="Arming Sword" hidden="false" id="0cff-3b6b-fac9-9041" sortIndex="1">
+      <categoryLinks>
+        <categoryLink name="One-handed Weapon" hidden="false" id="d026-d5c8-80df-310f" targetId="58e0-e882-5774-3aa9" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="57fe-2b41-767d-d6a2" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Bash, Light Melee (+1), Heavy Melee" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="06f1-2681-b58e-de8e"/>
+        <profile name="Arming Sword" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="e09a-b19f-8551-5036">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Gain +1 to light melee action.</characteristic>
+          </characteristics>
+        </profile>
+        <profile name="Block (+2), Dodge, Parry, Riposte" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="7162-6d37-2f8c-4b40"/>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Hand Ax" hidden="false" id="8db5-ca02-ddeb-aecb" sortIndex="2">
+      <categoryLinks>
+        <categoryLink name="One-handed Weapon" hidden="false" id="f183-c2ed-d646-8a66" targetId="58e0-e882-5774-3aa9" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="316f-a25c-9598-012c" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Bash, Light Melee, Heavy Melee (+1)" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="b6e1-1408-ab94-985c"/>
+        <profile name="Hand Ax" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="cf6e-93e0-b381-8c2d">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Gain +1 to heavy melee action. Cannot riposte defense.</characteristic>
+          </characteristics>
+        </profile>
+        <profile name="Block (+2), Dodge, Parry" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="6293-4730-2ab7-ddcb"/>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Mace" hidden="false" id="c7f8-22d4-f202-811e" sortIndex="3">
+      <categoryLinks>
+        <categoryLink name="One-handed Weapon" hidden="false" id="5f06-679a-0bfa-df1e" targetId="58e0-e882-5774-3aa9" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="490c-b015-7041-da3c" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Block (+2), Dodge, Parry" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="9fba-2696-6032-1c2d"/>
+        <profile name="Mace" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="115d-3974-bf4e-2705">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Successful light melee attacks may move the defender up to 1″. Cannot riposte defense.</characteristic>
+          </characteristics>
+        </profile>
+        <profile name="Bash, Light Melee, Heavy Melee " typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="bcc3-07ee-4426-47e8"/>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Falchion" hidden="false" id="171c-67dd-9d88-4624" sortIndex="4">
+      <categoryLinks>
+        <categoryLink name="One-handed Weapon" hidden="false" id="28de-f2ed-b14e-2d69" targetId="58e0-e882-5774-3aa9" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="9f2f-f289-4dd5-6a9a" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Block (+2), Dodge, Parry, Riposte" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="99f0-6997-2e2e-0698"/>
+        <profile name="Bash, Light Melee, Heavy Melee " typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="14eb-64de-c331-fd2e"/>
+        <profile name="Falchion" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="1e7c-ae74-3006-4d14">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Successful light melee attacks remove 2 momentum from the defender.</characteristic>
+          </characteristics>
+        </profile>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Flail" hidden="false" id="4bc5-d953-26fd-15e7" sortIndex="5">
+      <categoryLinks>
+        <categoryLink name="One-handed Weapon" hidden="false" id="610a-0c3e-de92-9891" targetId="58e0-e882-5774-3aa9" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="6c5e-6921-a455-f603" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Block (+2), Dodge" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="586c-6fb1-b74a-140c"/>
+        <profile name="Bash, Light Melee (+1), Heavy Melee" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="bbf0-6ae9-d73b-2973"/>
+        <profile name="Flail" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="cbd5-e1e2-d6dc-1073">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Gain +1 to light melee action. Defender cannot riposte defense. Cannot riposte or parry defense.</characteristic>
+          </characteristics>
+        </profile>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Short Spear" hidden="false" id="cab2-4fab-b9c8-4e69" sortIndex="6">
+      <categoryLinks>
+        <categoryLink name="One-handed Weapon" hidden="false" id="3fc6-aa67-ab5b-229e" targetId="58e0-e882-5774-3aa9" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="b1de-c55a-574a-62fc" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Short Spear" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="1e1f-686f-9728-030a">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Counts as an allied knight during a clash test when in base contact with the attacker. Cannot riposte defense. Parry defense only gains 1 momentum.</characteristic>
+          </characteristics>
+        </profile>
+        <profile name="Bash, Light Melee, Heavy Melee" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="7e93-e8af-9c05-9d5b"/>
+        <profile name="Block (+2), Dodge, Parry" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="27bf-2364-6b0a-7b0d"/>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Great Ax" hidden="false" id="6928-a901-c0e5-c15b" sortIndex="7">
+      <categoryLinks>
+        <categoryLink name="Two-handed Weapon" hidden="false" id="a2bd-21ee-cd79-e7a8" targetId="1624-0133-2473-ad56" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="0a5c-6fb2-ba0f-1a6d" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Great Ax" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="97e2-18d1-f310-cb72">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Two-handed WeaponGain +1 to heavy melee action. Defenders without momentum cannot gain the block defense bonus. Cannot riposte defense.</characteristic>
+          </characteristics>
+        </profile>
+        <profile name="Bash, Light Melee, Heavy Melee (+1)" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="4112-c94e-7623-d44d"/>
+        <profile name="Block, Dodge, Parry" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="0424-79e3-b62b-e4e8"/>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Long Sword" hidden="false" id="b0ad-7cfb-95ec-31a1" sortIndex="8">
+      <categoryLinks>
+        <categoryLink name="Two-handed Weapon" hidden="false" id="5b86-3d3b-5eb8-0f74" targetId="1624-0133-2473-ad56" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="09bf-ee73-c919-f0d9" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Long Sword" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="da3c-a236-b7fd-165e">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Gain +1 to light melee action. Gain +1 to riposte defense.</characteristic>
+          </characteristics>
+        </profile>
+        <profile name="Bash, Light Melee (+1), Heavy Melee" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="4118-76fa-352f-9167"/>
+        <profile name="Block, Dodge, Parry, Riposte (+1)" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="4553-c3e2-790b-a8d5"/>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Kriegsmesser" hidden="false" id="e59b-5e1b-8aba-3147" sortIndex="10">
+      <categoryLinks>
+        <categoryLink name="Two-handed Weapon" hidden="false" id="5907-9b6a-b334-bf2e" targetId="1624-0133-2473-ad56" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="0229-bcfa-4b7a-1eff" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Kriegsmesser" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="57f7-cae9-43b4-6179">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Gain +1 to heavy melee action. Successful heavy melee attacks remove 2 momentum from the defender.</characteristic>
+          </characteristics>
+        </profile>
+        <profile name="Bash, Light Melee, Heavy Melee (+1)" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="e131-4162-2289-3df6"/>
+        <profile name="Block, Dodge, Parry, Riposte" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="9003-b83d-85df-6494"/>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Warmaul" hidden="false" id="a0a3-229c-00ab-6abd" sortIndex="11">
+      <categoryLinks>
+        <categoryLink name="Two-handed Weapon" hidden="false" id="7944-0b8a-e260-ae54" targetId="1624-0133-2473-ad56" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="4bcc-bec4-183b-521f" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Warmaul" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="96d6-b8a7-9750-e0bb">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Gain +1 to heavy melee action. Successful light melee and heavy melee attacks may move the defender up to 2″. Cannot riposte defense.</characteristic>
+          </characteristics>
+        </profile>
+        <profile name="Bash, Light Melee, Heavy Melee (+1)" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="842d-fb95-069b-7660"/>
+        <profile name="Block, Dodge, Parry" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="074b-6184-2662-9fae"/>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="War Flail" hidden="false" id="9c3b-b2ba-6995-c5de" sortIndex="12">
+      <categoryLinks>
+        <categoryLink name="Two-handed Weapon" hidden="false" id="b686-ed58-606d-0367" targetId="1624-0133-2473-ad56" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="7e8a-f333-4460-bb9e" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="War Flail" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="ee32-7576-f9d5-92e6">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Gain +1 to light melee and heavy melee actions. Defender cannot riposte defense. Cannot riposte or parry defense.</characteristic>
+          </characteristics>
+        </profile>
+        <profile name="Bash, Light Melee (+1), Heavy Melee (+1)" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="9eee-a313-6335-518f"/>
+        <profile name="Block, Dodge" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="8c5f-f92d-2a65-ce36"/>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Polearm" hidden="false" id="3f97-9de6-8e50-62e5" sortIndex="13">
+      <categoryLinks>
+        <categoryLink name="Two-handed Weapon" hidden="false" id="11b2-cf58-8d84-29e8" targetId="1624-0133-2473-ad56" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="de30-28e8-036f-0a41" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Bash, Light Melee, Heavy Melee (+1)" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="e7e5-9f81-a7e3-7b89"/>
+        <profile name="Block, Dodge, Parry" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="6ca4-4bf6-336d-6f21"/>
+        <profile name="Polearm" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="f8df-bb1a-44f8-a501">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Gain +1 to heavy melee action. Counts as an allied knight during a clash test when in base contact with the attacker or defender. Cannot riposte defense. Parry defense only gains 1 momentum.</characteristic>
+          </characteristics>
+        </profile>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Bow &amp; Dagger" hidden="false" id="1c1f-a389-3dd6-9ae6" sortIndex="14">
+      <categoryLinks>
+        <categoryLink name="Knight" hidden="false" id="0807-3b38-30ab-9a2b" targetId="0dac-fb90-f603-c982" primary="false"/>
+        <categoryLink name="Two-handed Ranged Weapon" hidden="false" id="4039-c657-7c7a-4a3e" targetId="1542-dea6-8ae0-64e4" primary="true"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Bow &amp; Dagger" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="78b7-e481-3bb4-a17e">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Gain light ranged action. Cannot riposte defense.</characteristic>
+          </characteristics>
+        </profile>
+        <profile name="Bash, Light Melee, Heavy Melee, Light Ranged" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="7d2f-9c5d-6503-a9ce"/>
+        <profile name="Block, Dodge, Parry" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="d424-a9ee-adae-0eca"/>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Crossbow &amp; Dagger" hidden="false" id="30ec-6cbc-5b64-1b14" sortIndex="15">
+      <categoryLinks>
+        <categoryLink name="Knight" hidden="false" id="7046-8857-5c98-f89b" targetId="0dac-fb90-f603-c982" primary="false"/>
+        <categoryLink name="Two-handed Ranged Weapon" hidden="false" id="75b1-f2f1-d99e-8a2a" targetId="1542-dea6-8ae0-64e4" primary="true"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Crossbow &amp; Dagger" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="8db6-c37a-54fa-d6c4">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Complex weapon. Gain heavy ranged action. Cannot riposte defense.</characteristic>
+          </characteristics>
+        </profile>
+        <profile name="Bash, Light Melee, Heavy Melee, Heavy Ranged" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="2b3f-8e56-2112-a371"/>
+        <profile name="Block, Dodge, Parry" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="60ab-44a4-9bd5-50b2"/>
+      </profiles>
+    </selectionEntry>
+    <selectionEntry type="model" import="true" name="Long Spear" hidden="false" id="68a6-431e-b287-f144" sortIndex="9">
+      <categoryLinks>
+        <categoryLink name="Two-handed Weapon" hidden="false" id="b122-382f-6d89-f32c" targetId="1624-0133-2473-ad56" primary="true"/>
+        <categoryLink name="Knight" hidden="false" id="4bc5-6bb2-df50-c654" targetId="0dac-fb90-f603-c982" primary="false"/>
+      </categoryLinks>
+      <profiles>
+        <profile name="Bash, Light Melee (+1), Heavy Melee" typeId="d88b-c95e-1c15-0e18" typeName="Attacks" hidden="false" id="62b5-5fa4-e05f-ff9a"/>
+        <profile name="Block, Dodge, Parry" typeId="2c55-56ed-f8a6-0299" typeName="Defense" hidden="false" id="ecae-ed4f-7e0f-1363"/>
+        <profile name="Long Spear" typeId="d9e4-8923-b902-a887" typeName="Equipment" hidden="false" id="4a68-0018-36ef-5b4d">
+          <characteristics>
+            <characteristic name="Description" typeId="1bef-6b22-386f-918b">Gain +1 to light melee action. Counts as an allied knight during a clash test when in base contact with the attacker or defender. Cannot riposte defense. Parry defense only gains 1 momentum.</characteristic>
+          </characteristics>
+        </profile>
+      </profiles>
+    </selectionEntry>
+  </sharedSelectionEntries>
+  <entryLinks>
+    <entryLink import="true" name="Arming Sword" hidden="false" id="c988-b85a-d60f-cd47" type="selectionEntry" targetId="0cff-3b6b-fac9-9041" sortIndex="1"/>
+    <entryLink import="true" name="Hand Ax" hidden="false" id="3829-2b34-68a6-a7eb" type="selectionEntry" targetId="8db5-ca02-ddeb-aecb" sortIndex="2"/>
+    <entryLink import="true" name="Mace" hidden="false" id="520d-8b07-efc0-efd9" type="selectionEntry" targetId="c7f8-22d4-f202-811e" sortIndex="3"/>
+    <entryLink import="true" name="Falchion" hidden="false" id="d51b-0e01-f277-b219" type="selectionEntry" targetId="171c-67dd-9d88-4624" sortIndex="4"/>
+    <entryLink import="true" name="Flail" hidden="false" id="1be6-b648-f4fe-beae" type="selectionEntry" targetId="4bc5-d953-26fd-15e7" sortIndex="5"/>
+    <entryLink import="true" name="Short Spear" hidden="false" id="7ca0-4c73-3246-22d5" type="selectionEntry" targetId="cab2-4fab-b9c8-4e69" sortIndex="6"/>
+    <entryLink import="true" name="Great Ax" hidden="false" id="df1f-b7c1-82e3-d89e" type="selectionEntry" targetId="6928-a901-c0e5-c15b" sortIndex="7"/>
+    <entryLink import="true" name="Long Sword" hidden="false" id="6d1d-fa3c-1e0a-093f" type="selectionEntry" targetId="b0ad-7cfb-95ec-31a1" sortIndex="8"/>
+    <entryLink import="true" name="Kriegsmesser" hidden="false" id="e5f1-9907-b4a8-3d29" type="selectionEntry" targetId="e59b-5e1b-8aba-3147" sortIndex="10"/>
+    <entryLink import="true" name="Warmaul" hidden="false" id="d41c-b794-05b2-4f91" type="selectionEntry" targetId="a0a3-229c-00ab-6abd" sortIndex="11"/>
+    <entryLink import="true" name="War Flail" hidden="false" id="cb27-df47-be9b-249e" type="selectionEntry" targetId="9c3b-b2ba-6995-c5de" sortIndex="12"/>
+    <entryLink import="true" name="Polearm" hidden="false" id="5970-d62b-9ce5-4cc3" type="selectionEntry" targetId="3f97-9de6-8e50-62e5" sortIndex="13"/>
+    <entryLink import="true" name="Bow &amp; Dagger" hidden="false" id="58b8-ce4f-1460-29c2" type="selectionEntry" targetId="1c1f-a389-3dd6-9ae6" sortIndex="14"/>
+    <entryLink import="true" name="Crossbow &amp; Dagger" hidden="false" id="d255-4110-f072-515b" type="selectionEntry" targetId="30ec-6cbc-5b64-1b14" sortIndex="15"/>
+    <entryLink import="true" name="Long Spear" hidden="false" id="fd8d-d0e0-71f5-9d62" type="selectionEntry" targetId="68a6-431e-b287-f144" sortIndex="9"/>
+  </entryLinks>
+</catalogue>
